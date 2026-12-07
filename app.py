@@ -1,652 +1,347 @@
-{
- "cells": [
-  {
-   "cell_type": "code",
-   "execution_count": 3,
-   "id": "037e2ca8-00aa-42ac-8673-1c5fd5731d39",
-   "metadata": {},
-   "outputs": [
-    {
-     "name": "stdout",
-     "output_type": "stream",
-     "text": [
-      "Requirement already satisfied: streamlit in C:\\Users\\sanam\\anaconda3\\Lib\\site-packages (1.58.0)\n",
-      "Requirement already satisfied: altair!=5.4.0,!=5.4.1,<7,>=4.0 in C:\\Users\\sanam\\anaconda3\\Lib\\site-packages (from streamlit) (6.0.0)\n",
-      "Requirement already satisfied: blinker<2,>=1.5.0 in C:\\Users\\sanam\\anaconda3\\Lib\\site-packages (from streamlit) (1.9.0)\n",
-      "Requirement already satisfied: cachetools<8,>=5.5 in C:\\Users\\sanam\\anaconda3\\Lib\\site-packages (from streamlit) (6.2.2)\n",
-      "Requirement already satisfied: click<9,>=7.0 in C:\\Users\\sanam\\anaconda3\\Lib\\site-packages (from streamlit) (8.4.1)\n",
-      "Requirement already satisfied: gitpython!=3.1.19,<4,>=3.0.7 in C:\\Users\\sanam\\anaconda3\\Lib\\site-packages (from streamlit) (3.1.50)\n",
-      "Requirement already satisfied: numpy<3,>=1.23 in C:\\Users\\sanam\\anaconda3\\Lib\\site-packages (from streamlit) (2.4.6)\n",
-      "Requirement already satisfied: packaging>=20 in C:\\Users\\sanam\\anaconda3\\Lib\\site-packages (from streamlit) (26.0)\n",
-      "Requirement already satisfied: pandas<4,>=1.4.0 in C:\\Users\\sanam\\anaconda3\\Lib\\site-packages (from streamlit) (3.0.3)\n",
-      "Requirement already satisfied: pillow<13,>=7.1.0 in C:\\Users\\sanam\\anaconda3\\Lib\\site-packages (from streamlit) (12.3.0)\n",
-      "Requirement already satisfied: protobuf<8,>=3.20 in C:\\Users\\sanam\\anaconda3\\Lib\\site-packages (from streamlit) (6.33.5)\n",
-      "Requirement already satisfied: pyarrow>=7.0 in C:\\Users\\sanam\\anaconda3\\Lib\\site-packages (from streamlit) (23.0.1)\n",
-      "Requirement already satisfied: requests<3,>=2.27 in C:\\Users\\sanam\\anaconda3\\Lib\\site-packages (from streamlit) (2.34.2)\n",
-      "Requirement already satisfied: tenacity<10,>=8.1.0 in C:\\Users\\sanam\\anaconda3\\Lib\\site-packages (from streamlit) (9.1.4)\n",
-      "Requirement already satisfied: toml<2,>=0.10.1 in C:\\Users\\sanam\\anaconda3\\Lib\\site-packages (from streamlit) (0.10.2)\n",
-      "Requirement already satisfied: typing-extensions<5,>=4.10.0 in C:\\Users\\sanam\\anaconda3\\Lib\\site-packages (from streamlit) (4.16.0)\n",
-      "Requirement already satisfied: starlette>=0.40.0 in C:\\Users\\sanam\\anaconda3\\Lib\\site-packages (from streamlit) (1.3.1)\n",
-      "Requirement already satisfied: uvicorn>=0.30.0 in C:\\Users\\sanam\\anaconda3\\Lib\\site-packages (from streamlit) (0.40.0)\n",
-      "Requirement already satisfied: httptools>=0.6.3 in C:\\Users\\sanam\\anaconda3\\Lib\\site-packages (from streamlit) (0.7.1)\n",
-      "Requirement already satisfied: anyio>=4.0.0 in C:\\Users\\sanam\\anaconda3\\Lib\\site-packages (from streamlit) (4.12.1)\n",
-      "Requirement already satisfied: python-multipart>=0.0.10 in C:\\Users\\sanam\\anaconda3\\Lib\\site-packages (from streamlit) (0.0.32)\n",
-      "Requirement already satisfied: websockets>=12.0.0 in C:\\Users\\sanam\\anaconda3\\Lib\\site-packages (from streamlit) (16.0)\n",
-      "Requirement already satisfied: itsdangerous>=2.1.2 in C:\\Users\\sanam\\anaconda3\\Lib\\site-packages (from streamlit) (2.2.0)\n",
-      "Requirement already satisfied: watchdog<7,>=2.1.5 in C:\\Users\\sanam\\anaconda3\\Lib\\site-packages (from streamlit) (4.0.2)\n",
-      "Requirement already satisfied: jinja2 in C:\\Users\\sanam\\anaconda3\\Lib\\site-packages (from altair!=5.4.0,!=5.4.1,<7,>=4.0->streamlit) (3.1.6)\n",
-      "Requirement already satisfied: jsonschema>=3.0 in C:\\Users\\sanam\\anaconda3\\Lib\\site-packages (from altair!=5.4.0,!=5.4.1,<7,>=4.0->streamlit) (4.25.1)\n",
-      "Requirement already satisfied: narwhals>=1.27.1 in C:\\Users\\sanam\\anaconda3\\Lib\\site-packages (from altair!=5.4.0,!=5.4.1,<7,>=4.0->streamlit) (2.23.0)\n",
-      "Requirement already satisfied: colorama in C:\\Users\\sanam\\anaconda3\\Lib\\site-packages (from click<9,>=7.0->streamlit) (0.4.6)\n",
-      "Requirement already satisfied: gitdb<5,>=4.0.1 in C:\\Users\\sanam\\anaconda3\\Lib\\site-packages (from gitpython!=3.1.19,<4,>=3.0.7->streamlit) (4.0.12)\n",
-      "Requirement already satisfied: smmap<6,>=3.0.1 in C:\\Users\\sanam\\anaconda3\\Lib\\site-packages (from gitdb<5,>=4.0.1->gitpython!=3.1.19,<4,>=3.0.7->streamlit) (4.0.0)\n",
-      "Requirement already satisfied: python-dateutil>=2.8.2 in C:\\Users\\sanam\\anaconda3\\Lib\\site-packages (from pandas<4,>=1.4.0->streamlit) (2.9.0.post0)\n",
-      "Requirement already satisfied: tzdata in C:\\Users\\sanam\\anaconda3\\Lib\\site-packages (from pandas<4,>=1.4.0->streamlit) (2026.2)\n",
-      "Requirement already satisfied: charset_normalizer<4,>=2 in C:\\Users\\sanam\\anaconda3\\Lib\\site-packages (from requests<3,>=2.27->streamlit) (3.4.7)\n",
-      "Requirement already satisfied: idna<4,>=2.5 in C:\\Users\\sanam\\anaconda3\\Lib\\site-packages (from requests<3,>=2.27->streamlit) (3.18)\n",
-      "Requirement already satisfied: urllib3<3,>=1.26 in C:\\Users\\sanam\\anaconda3\\Lib\\site-packages (from requests<3,>=2.27->streamlit) (2.7.0)\n",
-      "Requirement already satisfied: certifi>=2023.5.7 in C:\\Users\\sanam\\anaconda3\\Lib\\site-packages (from requests<3,>=2.27->streamlit) (2026.10.23)\n",
-      "Requirement already satisfied: attrs>=22.2.0 in C:\\Users\\sanam\\anaconda3\\Lib\\site-packages (from jsonschema>=3.0->altair!=5.4.0,!=5.4.1,<7,>=4.0->streamlit) (26.1.0)\n",
-      "Requirement already satisfied: jsonschema-specifications>=2023.03.6 in C:\\Users\\sanam\\anaconda3\\Lib\\site-packages (from jsonschema>=3.0->altair!=5.4.0,!=5.4.1,<7,>=4.0->streamlit) (2025.9.1)\n",
-      "Requirement already satisfied: referencing>=0.28.4 in C:\\Users\\sanam\\anaconda3\\Lib\\site-packages (from jsonschema>=3.0->altair!=5.4.0,!=5.4.1,<7,>=4.0->streamlit) (0.37.0)\n",
-      "Requirement already satisfied: rpds-py>=0.7.1 in C:\\Users\\sanam\\anaconda3\\Lib\\site-packages (from jsonschema>=3.0->altair!=5.4.0,!=5.4.1,<7,>=4.0->streamlit) (0.28.0)\n",
-      "Requirement already satisfied: six>=1.5 in C:\\Users\\sanam\\anaconda3\\Lib\\site-packages (from python-dateutil>=2.8.2->pandas<4,>=1.4.0->streamlit) (1.17.0)\n",
-      "Requirement already satisfied: h11>=0.8 in C:\\Users\\sanam\\anaconda3\\Lib\\site-packages (from uvicorn>=0.30.0->streamlit) (0.16.0)\n",
-      "Requirement already satisfied: MarkupSafe>=2.0 in C:\\Users\\sanam\\anaconda3\\Lib\\site-packages (from jinja2->altair!=5.4.0,!=5.4.1,<7,>=4.0->streamlit) (3.0.3)\n",
-      "Note: you may need to restart the kernel to use updated packages.\n"
-     ]
+
+import streamlit as st
+import pandas as pd
+import pickle
+
+# --------------------------------
+# PAGE CONFIGURATION
+# --------------------------------
+
+st.set_page_config(
+    page_title="CreditWise Loan Prediction",
+    page_icon="🏦",
+    layout="wide"
+)
+
+# --------------------------------
+# LOAD SAVED MODELS AND COMPONENTS
+# --------------------------------
+
+@st.cache_resource
+def load_artifacts():
+    with open("creditwise_artifacts.pkl", "rb") as file:
+        return pickle.load(file)
+
+artifacts = load_artifacts()
+
+log_model = artifacts["logistic_model"]
+knn_model = artifacts["knn_model"]
+nb_model = artifacts["naive_bayes_model"]
+scaler = artifacts["scaler"]
+ohe = artifacts["ohe"]
+feature_columns = artifacts["feature_columns"]
+
+# --------------------------------
+# CATEGORICAL COLUMN INFORMATION
+# --------------------------------
+
+categorical_cols = [
+    "Employment_Status",
+    "Marital_Status",
+    "Loan_Purpose",
+    "Property_Area",
+    "Gender",
+    "Employer_Category"
+]
+
+categories = dict(zip(categorical_cols, ohe.categories_))
+
+# --------------------------------
+# APP TITLE
+# --------------------------------
+
+st.title("🏦 CreditWise")
+st.subheader("AI-Powered Loan Approval Prediction")
+
+st.write(
+    "Enter applicant information below to predict "
+    "whether the loan is likely to be approved or rejected."
+)
+
+st.divider()
+
+# --------------------------------
+# APPLICANT INPUT FORM
+# --------------------------------
+
+with st.form("loan_prediction_form"):
+
+    st.header("1. Personal Information")
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+        age = st.number_input(
+            "Age",
+            min_value=18,
+            max_value=100,
+            value=51
+        )
+
+        marital_status = st.selectbox(
+            "Marital Status",
+            categories["Marital_Status"].tolist()
+        )
+
+        dependents = st.number_input(
+            "Number of Dependents",
+            min_value=0,
+            value=0,
+            step=1
+        )
+
+        education = st.selectbox(
+            "Education Level",
+            ["Graduate", "Not Graduate"]
+        )
+
+    with col2:
+        gender = st.selectbox(
+            "Gender",
+            categories["Gender"].tolist()
+        )
+
+    st.divider()
+
+    st.header("2. Employment Information")
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+        employment_status = st.selectbox(
+            "Employment Status",
+            categories["Employment_Status"].tolist()
+        )
+
+    with col2:
+        employer_category = st.selectbox(
+            "Employer Category",
+            categories["Employer_Category"].tolist()
+        )
+
+    st.divider()
+
+    st.header("3. Financial Information")
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+        applicant_income = st.number_input(
+            "Applicant Income",
+            min_value=0.0,
+            value=17795.0
+        )
+
+        coapplicant_income = st.number_input(
+            "Co-applicant Income",
+            min_value=0.0,
+            value=1387.0
+        )
+
+        credit_score = st.number_input(
+            "Credit Score",
+            min_value=0.0,
+            value=637.0
+        )
+
+        dti_ratio = st.number_input(
+            "DTI Ratio",
+            min_value=0.0,
+            value=0.53,
+            format="%.4f"
+        )
+
+    with col2:
+        existing_loans = st.number_input(
+            "Existing Loans",
+            min_value=0,
+            value=4,
+            step=1
+        )
+
+        savings = st.number_input(
+            "Savings",
+            min_value=0.0,
+            value=19403.0
+        )
+
+        collateral_value = st.number_input(
+            "Collateral Value",
+            min_value=0.0,
+            value=45638.0
+        )
+
+    st.divider()
+
+    st.header("4. Loan Information")
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+        loan_amount = st.number_input(
+            "Loan Amount",
+            min_value=0.0,
+            value=16619.0
+        )
+
+        loan_term = st.number_input(
+            "Loan Term",
+            min_value=1.0,
+            value=84.0
+        )
+
+    with col2:
+        loan_purpose = st.selectbox(
+            "Loan Purpose",
+            categories["Loan_Purpose"].tolist()
+        )
+
+        property_area = st.selectbox(
+            "Property Area",
+            categories["Property_Area"].tolist()
+        )
+
+    st.divider()
+
+    st.header("5. Select Machine Learning Model")
+
+    model_choice = st.selectbox(
+        "Choose Prediction Model",
+        [
+            "Logistic Regression",
+            "KNN",
+            "Naive Bayes"
+        ],
+        index=0
+    )
+
+    if model_choice == "Logistic Regression":
+        st.success(
+            "⭐ Best Performing Model: Logistic Regression "
+            "(87.5% test accuracy)"
+        )
+
+    predict_button = st.form_submit_button(
+        "Predict Loan Approval",
+        use_container_width=True
+    )
+
+# --------------------------------
+# PREPROCESSING AND PREDICTION
+# --------------------------------
+
+if predict_button:
+
+    # Education encoding
+    education_encoded = {
+        "Graduate": 0,
+        "Not Graduate": 1
     }
-   ],
-   "source": [
-    "pip install streamlit"
-   ]
-  },
-  {
-   "cell_type": "code",
-   "execution_count": 4,
-   "id": "0b4fb0a0-9054-4d60-91ab-ae49c78faf9e",
-   "metadata": {},
-   "outputs": [
-    {
-     "name": "stderr",
-     "output_type": "stream",
-     "text": [
-      "2026-12-05 23:48:40.682 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:40.684 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:41.828 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.459 \n",
-      "  \u001b[33m\u001b[1mWarning:\u001b[0m to view this Streamlit app on a browser, run it with the following\n",
-      "  command:\n",
-      "\n",
-      "    streamlit run C:\\Users\\sanam\\anaconda3\\Lib\\site-packages\\ipykernel_launcher.py [ARGUMENTS]\n",
-      "2026-12-05 23:48:42.459 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.460 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.461 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.463 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.464 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.465 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.466 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.467 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.468 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.469 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.471 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.473 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.475 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.476 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.477 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.478 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.479 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.480 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.481 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.482 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.483 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.484 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.485 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.487 Session state does not function when running a script without `streamlit run`\n",
-      "2026-12-05 23:48:42.488 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.489 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.491 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.492 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.494 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.496 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.497 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.498 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.499 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.500 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.502 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.503 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.504 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.505 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.507 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.508 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.510 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.512 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.513 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.522 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.525 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.526 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.527 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.528 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.529 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.531 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.533 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.534 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.535 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.536 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.537 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.540 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.542 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.544 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.547 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.548 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.553 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.555 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.556 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.557 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.559 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.560 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.561 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.561 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.562 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.563 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.566 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.569 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.571 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.572 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.573 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.575 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.577 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.580 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.581 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.582 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.583 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.584 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.585 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.586 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.588 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.589 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.590 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.593 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.595 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.597 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.598 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.600 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.601 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.602 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.603 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.604 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.605 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.606 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.607 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.608 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.609 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.610 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.611 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.613 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.614 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.615 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.616 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.617 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.619 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.620 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.621 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.623 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.625 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.626 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.628 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.629 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.630 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.631 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.638 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.639 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.640 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.641 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.642 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.644 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.645 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.646 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.647 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.648 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.650 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.652 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.653 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.655 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.657 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.658 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.661 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.662 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.663 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.664 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.664 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.665 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.666 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.667 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.668 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.669 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.670 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.671 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.671 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.672 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.677 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.678 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.678 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.679 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.680 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.680 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.681 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.682 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.683 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.684 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.684 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.685 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.685 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.686 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.687 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.690 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.690 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.691 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.692 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.693 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.694 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.695 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.696 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.698 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.699 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.700 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.701 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.702 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.703 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.703 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.704 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.705 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.706 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.706 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.707 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.708 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.709 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.710 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.711 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.711 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.712 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.713 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.714 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.714 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.715 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.716 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n",
-      "2026-12-05 23:48:42.717 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n"
-     ]
+
+    # Numerical features
+    input_data = {
+        "Applicant_Income": applicant_income,
+        "Coapplicant_Income": coapplicant_income,
+        "Age": age,
+        "Dependents": dependents,
+        "Existing_Loans": existing_loans,
+        "Savings": savings,
+        "Collateral_Value": collateral_value,
+        "Loan_Amount": loan_amount,
+        "Loan_Term": loan_term,
+        "Education_Level": education_encoded[education],
+        "DTI_Ratio_sq": dti_ratio ** 2,
+        "Credit_Score_sq": credit_score ** 2
     }
-   ],
-   "source": [
-    "\n",
-    "import streamlit as st\n",
-    "import pandas as pd\n",
-    "import pickle\n",
-    "\n",
-    "# --------------------------------\n",
-    "# PAGE CONFIGURATION\n",
-    "# --------------------------------\n",
-    "\n",
-    "st.set_page_config(\n",
-    "    page_title=\"CreditWise Loan Prediction\",\n",
-    "    page_icon=\"🏦\",\n",
-    "    layout=\"wide\"\n",
-    ")\n",
-    "\n",
-    "# --------------------------------\n",
-    "# LOAD SAVED MODELS AND COMPONENTS\n",
-    "# --------------------------------\n",
-    "\n",
-    "@st.cache_resource\n",
-    "def load_artifacts():\n",
-    "    with open(\"creditwise_artifacts.pkl\", \"rb\") as file:\n",
-    "        return pickle.load(file)\n",
-    "\n",
-    "artifacts = load_artifacts()\n",
-    "\n",
-    "log_model = artifacts[\"logistic_model\"]\n",
-    "knn_model = artifacts[\"knn_model\"]\n",
-    "nb_model = artifacts[\"naive_bayes_model\"]\n",
-    "scaler = artifacts[\"scaler\"]\n",
-    "ohe = artifacts[\"ohe\"]\n",
-    "feature_columns = artifacts[\"feature_columns\"]\n",
-    "\n",
-    "# --------------------------------\n",
-    "# CATEGORICAL COLUMN INFORMATION\n",
-    "# --------------------------------\n",
-    "\n",
-    "categorical_cols = [\n",
-    "    \"Employment_Status\",\n",
-    "    \"Marital_Status\",\n",
-    "    \"Loan_Purpose\",\n",
-    "    \"Property_Area\",\n",
-    "    \"Gender\",\n",
-    "    \"Employer_Category\"\n",
-    "]\n",
-    "\n",
-    "# Use the actual categories learned during training\n",
-    "categories = dict(zip(categorical_cols, ohe.categories_))\n",
-    "\n",
-    "# --------------------------------\n",
-    "# APP TITLE\n",
-    "# --------------------------------\n",
-    "\n",
-    "st.title(\"🏦 CreditWise\")\n",
-    "st.subheader(\"AI-Powered Loan Approval Prediction\")\n",
-    "\n",
-    "st.write(\n",
-    "    \"Enter applicant information below to predict \"\n",
-    "    \"whether the loan is likely to be approved or rejected.\"\n",
-    ")\n",
-    "\n",
-    "st.divider()\n",
-    "\n",
-    "# --------------------------------\n",
-    "# APPLICANT INPUT FORM\n",
-    "# --------------------------------\n",
-    "\n",
-    "with st.form(\"loan_prediction_form\"):\n",
-    "\n",
-    "    st.header(\"1. Personal Information\")\n",
-    "\n",
-    "    col1, col2 = st.columns(2)\n",
-    "\n",
-    "    with col1:\n",
-    "        age = st.number_input(\n",
-    "            \"Age\",\n",
-    "            min_value=18,\n",
-    "            max_value=100,\n",
-    "            value=51\n",
-    "        )\n",
-    "\n",
-    "        marital_status = st.selectbox(\n",
-    "            \"Marital Status\",\n",
-    "            categories[\"Marital_Status\"].tolist()\n",
-    "        )\n",
-    "\n",
-    "        dependents = st.number_input(\n",
-    "            \"Number of Dependents\",\n",
-    "            min_value=0,\n",
-    "            value=0,\n",
-    "            step=1\n",
-    "        )\n",
-    "\n",
-    "        education = st.selectbox(\n",
-    "            \"Education Level\",\n",
-    "            [\"Graduate\", \"Not Graduate\"]\n",
-    "        )\n",
-    "\n",
-    "    with col2:\n",
-    "        gender = st.selectbox(\n",
-    "            \"Gender\",\n",
-    "            categories[\"Gender\"].tolist()\n",
-    "        )\n",
-    "\n",
-    "    st.divider()\n",
-    "\n",
-    "    st.header(\"2. Employment Information\")\n",
-    "\n",
-    "    col1, col2 = st.columns(2)\n",
-    "\n",
-    "    with col1:\n",
-    "        employment_status = st.selectbox(\n",
-    "            \"Employment Status\",\n",
-    "            categories[\"Employment_Status\"].tolist()\n",
-    "        )\n",
-    "\n",
-    "    with col2:\n",
-    "        employer_category = st.selectbox(\n",
-    "            \"Employer Category\",\n",
-    "            categories[\"Employer_Category\"].tolist()\n",
-    "        )\n",
-    "\n",
-    "    st.divider()\n",
-    "\n",
-    "    st.header(\"3. Financial Information\")\n",
-    "\n",
-    "    col1, col2 = st.columns(2)\n",
-    "\n",
-    "    with col1:\n",
-    "        applicant_income = st.number_input(\n",
-    "            \"Applicant Income\",\n",
-    "            min_value=0.0,\n",
-    "            value=17795.0\n",
-    "        )\n",
-    "\n",
-    "        coapplicant_income = st.number_input(\n",
-    "            \"Co-applicant Income\",\n",
-    "            min_value=0.0,\n",
-    "            value=1387.0\n",
-    "        )\n",
-    "\n",
-    "        credit_score = st.number_input(\n",
-    "            \"Credit Score\",\n",
-    "            min_value=0.0,\n",
-    "            value=637.0\n",
-    "        )\n",
-    "\n",
-    "        dti_ratio = st.number_input(\n",
-    "            \"DTI Ratio\",\n",
-    "            min_value=0.0,\n",
-    "            value=0.53,\n",
-    "            format=\"%.4f\"\n",
-    "        )\n",
-    "\n",
-    "    with col2:\n",
-    "        existing_loans = st.number_input(\n",
-    "            \"Existing Loans\",\n",
-    "            min_value=0,\n",
-    "            value=4,\n",
-    "            step=1\n",
-    "        )\n",
-    "\n",
-    "        savings = st.number_input(\n",
-    "            \"Savings\",\n",
-    "            min_value=0.0,\n",
-    "            value=19403.0\n",
-    "        )\n",
-    "\n",
-    "        collateral_value = st.number_input(\n",
-    "            \"Collateral Value\",\n",
-    "            min_value=0.0,\n",
-    "            value=45638.0\n",
-    "        )\n",
-    "\n",
-    "    st.divider()\n",
-    "\n",
-    "    st.header(\"4. Loan Information\")\n",
-    "\n",
-    "    col1, col2 = st.columns(2)\n",
-    "\n",
-    "    with col1:\n",
-    "        loan_amount = st.number_input(\n",
-    "            \"Loan Amount\",\n",
-    "            min_value=0.0,\n",
-    "            value=16619.0\n",
-    "        )\n",
-    "\n",
-    "        loan_term = st.number_input(\n",
-    "            \"Loan Term\",\n",
-    "            min_value=1.0,\n",
-    "            value=84.0\n",
-    "        )\n",
-    "\n",
-    "    with col2:\n",
-    "        loan_purpose = st.selectbox(\n",
-    "            \"Loan Purpose\",\n",
-    "            categories[\"Loan_Purpose\"].tolist()\n",
-    "        )\n",
-    "\n",
-    "        property_area = st.selectbox(\n",
-    "            \"Property Area\",\n",
-    "            categories[\"Property_Area\"].tolist()\n",
-    "        )\n",
-    "\n",
-    "    st.divider()\n",
-    "\n",
-    "    st.header(\"5. Select Machine Learning Model\")\n",
-    "\n",
-    "    model_choice = st.selectbox(\n",
-    "        \"Choose Prediction Model\",\n",
-    "        [\n",
-    "            \"Logistic Regression\",\n",
-    "            \"KNN\",\n",
-    "            \"Naive Bayes\"\n",
-    "        ],\n",
-    "        index=0\n",
-    "    )\n",
-    "\n",
-    "    if model_choice == \"Logistic Regression\":\n",
-    "        st.success(\n",
-    "            \"⭐ Best Performing Model: Logistic Regression \"\n",
-    "            \"(87.5% test accuracy)\"\n",
-    "        )\n",
-    "\n",
-    "    predict_button = st.form_submit_button(\n",
-    "        \"Predict Loan Approval\",\n",
-    "        use_container_width=True\n",
-    "    )\n",
-    "\n",
-    "# --------------------------------\n",
-    "# PREPROCESSING AND PREDICTION\n",
-    "# --------------------------------\n",
-    "\n",
-    "if predict_button:\n",
-    "\n",
-    "    # Education encoding from LabelEncoder\n",
-    "    education_encoded = {\n",
-    "        \"Graduate\": 0,\n",
-    "        \"Not Graduate\": 1\n",
-    "    }\n",
-    "\n",
-    "    # Original numerical features\n",
-    "    input_data = {\n",
-    "        \"Applicant_Income\": applicant_income,\n",
-    "        \"Coapplicant_Income\": coapplicant_income,\n",
-    "        \"Age\": age,\n",
-    "        \"Dependents\": dependents,\n",
-    "        \"Existing_Loans\": existing_loans,\n",
-    "        \"Savings\": savings,\n",
-    "        \"Collateral_Value\": collateral_value,\n",
-    "        \"Loan_Amount\": loan_amount,\n",
-    "        \"Loan_Term\": loan_term,\n",
-    "        \"Education_Level\": education_encoded[education],\n",
-    "        \"DTI_Ratio_sq\": dti_ratio ** 2,\n",
-    "        \"Credit_Score_sq\": credit_score ** 2\n",
-    "    }\n",
-    "\n",
-    "    numerical_df = pd.DataFrame([input_data])\n",
-    "\n",
-    "    # Original categorical inputs\n",
-    "    categorical_data = pd.DataFrame([{\n",
-    "        \"Employment_Status\": employment_status,\n",
-    "        \"Marital_Status\": marital_status,\n",
-    "        \"Loan_Purpose\": loan_purpose,\n",
-    "        \"Property_Area\": property_area,\n",
-    "        \"Gender\": gender,\n",
-    "        \"Employer_Category\": employer_category\n",
-    "    }])\n",
-    "\n",
-    "    # Apply the original fitted OneHotEncoder\n",
-    "    encoded_array = ohe.transform(categorical_data)\n",
-    "\n",
-    "    encoded_df = pd.DataFrame(\n",
-    "        encoded_array,\n",
-    "        columns=ohe.get_feature_names_out(categorical_cols)\n",
-    "    )\n",
-    "\n",
-    "    # Combine numerical and encoded features\n",
-    "    final_input = pd.concat(\n",
-    "        [numerical_df, encoded_df],\n",
-    "        axis=1\n",
-    "    )\n",
-    "\n",
-    "    # Match the exact training feature order\n",
-    "    final_input = final_input.reindex(\n",
-    "        columns=feature_columns,\n",
-    "        fill_value=0\n",
-    "    )\n",
-    "\n",
-    "    # Apply the original fitted scaler\n",
-    "    scaled_input = scaler.transform(final_input)\n",
-    "\n",
-    "    # Select the requested model\n",
-    "    models = {\n",
-    "        \"Logistic Regression\": log_model,\n",
-    "        \"KNN\": knn_model,\n",
-    "        \"Naive Bayes\": nb_model\n",
-    "    }\n",
-    "\n",
-    "    selected_model = models[model_choice]\n",
-    "\n",
-    "    # Make prediction\n",
-    "    prediction = selected_model.predict(scaled_input)[0]\n",
-    "\n",
-    "    # Show prediction\n",
-    "    st.divider()\n",
-    "    st.header(\"Loan Prediction Result\")\n",
-    "\n",
-    "    if prediction == 1:\n",
-    "        st.success(\"✅ Loan Approved\")\n",
-    "        st.write(\n",
-    "            \"The selected model predicts that this \"\n",
-    "            \"applicant is likely to be eligible for loan approval.\"\n",
-    "        )\n",
-    "    else:\n",
-    "        st.error(\"❌ Loan Rejected\")\n",
-    "        st.write(\n",
-    "            \"The selected model predicts that this \"\n",
-    "            \"applicant is unlikely to be eligible for loan approval.\"\n",
-    "        )\n",
-    "\n",
-    "    st.info(f\"Selected Model: {model_choice}\")\n",
-    "\n",
-    "    # Display predicted-class probability when available\n",
-    "    if hasattr(selected_model, \"predict_proba\"):\n",
-    "        probabilities = selected_model.predict_proba(scaled_input)[0]\n",
-    "\n",
-    "        st.write(\"Prediction Confidence\")\n",
-    "\n",
-    "        probability_df = pd.DataFrame({\n",
-    "            \"Result\": [\"Rejected\", \"Approved\"],\n",
-    "            \"Probability\": probabilities\n",
-    "        })\n",
-    "\n",
-    "        st.bar_chart(\n",
-    "            probability_df.set_index(\"Result\")\n",
-    "        )\n",
-    "\n",
-    "        st.caption(\n",
-    "            \"These are model probabilities, not a guarantee \"\n",
-    "            \"of the actual loan decision.\"\n",
-    "        )\n",
-    "\n",
-    "    st.caption(\n",
-    "        \"This is an educational machine learning prediction, \"\n",
-    "        \"not an actual bank loan approval.\"\n",
-    "    )\n"
-   ]
-  }
- ],
- "metadata": {
-  "kernelspec": {
-   "display_name": "Python 3 (ipykernel)",
-   "language": "python",
-   "name": "python3"
-  },
-  "language_info": {
-   "codemirror_mode": {
-    "name": "ipython",
-    "version": 3
-   },
-   "file_extension": ".py",
-   "mimetype": "text/x-python",
-   "name": "python",
-   "nbconvert_exporter": "python",
-   "pygments_lexer": "ipython3",
-   "version": "3.14.6"
-  }
- },
- "nbformat": 4,
- "nbformat_minor": 5
-}
+
+    numerical_df = pd.DataFrame([input_data])
+
+    # Categorical features
+    categorical_data = pd.DataFrame([{
+        "Employment_Status": employment_status,
+        "Marital_Status": marital_status,
+        "Loan_Purpose": loan_purpose,
+        "Property_Area": property_area,
+        "Gender": gender,
+        "Employer_Category": employer_category
+    }])
+
+    # One-Hot Encoding
+    encoded_array = ohe.transform(categorical_data)
+
+    encoded_df = pd.DataFrame(
+        encoded_array,
+        columns=ohe.get_feature_names_out(categorical_cols)
+    )
+
+    # Combine features
+    final_input = pd.concat(
+        [numerical_df, encoded_df],
+        axis=1
+    )
+
+    # Match training feature order
+    final_input = final_input.reindex(
+        columns=feature_columns,
+        fill_value=0
+    )
+
+    # Scaling
+    scaled_input = scaler.transform(final_input)
+
+    # Select model
+    models = {
+        "Logistic Regression": log_model,
+        "KNN": knn_model,
+        "Naive Bayes": nb_model
+    }
+
+    selected_model = models[model_choice]
+
+    # Prediction
+    prediction = selected_model.predict(scaled_input)[0]
+
+    # Display result
+    st.divider()
+    st.header("Loan Prediction Result")
+
+    if prediction == 1:
+        st.success("✅ Loan Approved")
+        st.write(
+            "The selected model predicts that this "
+            "applicant is likely to be eligible for loan approval."
+        )
+    else:
+        st.error("❌ Loan Rejected")
+        st.write(
+            "The selected model predicts that this "
+            "applicant is unlikely to be eligible for loan approval."
+        )
+
+    st.info(f"Selected Model: {model_choice}")
+
+    # Prediction probabilities
+    if hasattr(selected_model, "predict_proba"):
+
+        probabilities = selected_model.predict_proba(scaled_input)[0]
+
+        st.write("Prediction Confidence")
+
+        probability_df = pd.DataFrame({
+            "Result": ["Rejected", "Approved"],
+            "Probability": probabilities
+        })
+
+        st.bar_chart(
+            probability_df.set_index("Result")
+        )
+
+        st.caption(
+            "These are model probabilities, not a guarantee "
+            "of the actual loan decision."
+        )
+
+    st.caption(
+        "This is an educational machine learning prediction, "
+        "not an actual bank loan approval."
+    )
